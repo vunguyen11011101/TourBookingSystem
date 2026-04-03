@@ -1,61 +1,85 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🌍 Tour Booking System (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 🚀 Giới thiệu
+Đây là hệ thống đặt tour du lịch được xây dựng bằng Laravel.
 
-## About Laravel
+Người dùng có thể:
+- Xem danh sách tour
+- Xem chi tiết tour
+- Đặt tour theo ngày khởi hành
+- Xem giá theo độ tuổi (người lớn, trẻ em, em bé)
+- Áp dụng mã khuyến mãi
+- Thanh toán tour
+- Để lại bình luận và đánh giá sau khi tham gia tour
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Admin có thể:
+- Quản lý tour
+- Quản lý chuyến đi
+- Quản lý đặt chỗ
+- Quản lý tài khoản 
+- Quản lý danh mục
+- Quản lý khuyến mãi
+- Quản lý hướng dẫn viên
+- Quản lý giá vé
+- Quản lý danh sách khách
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Công nghệ sử dụng
+- Laravel 12
+- PHP 8
+- MySQL
+- Bootstrap 5
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📌 Chức năng chính
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 👤 User
+- Đăng ký / đăng nhập
+- Xem tour
+- Đặt tour
+- Xem lịch sử đặt chỗ
+- Thanh toán tour
+- Áp dụng mã khuyến mãi
+- Bình luận, đánh giá
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 🔑 Admin
+- CRUD Tour
+- Quản lý chuyến tour (chuyenTour)
+- Quản lý giá (giaTour)
+- Xử lý đơn đặt
+- CRUD mã khuyến mãi
+- CRUD hướng dẫn viên
+- CRUD danh mục
+- Xử lý chuyển/ghép tour
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🧠 Những gì tôi đã làm
 
-### Premium Partners
+- Xây dựng logic đặt tour theo ngày khởi hành
+- Xử lý quan hệ Eloquent (Tour - ChuyenTour - GiaTour)
+- Tính giá theo số lượng người
+- Xử lý thanh toán online (sandbox MoMo, VNpay)
+- Xử lý giảm giá khi áp dụng mã khuyến mãi
+- Xử lý bình luận sau khi tham gia tour
+- Xử lý trạng thái tour (đã đủ người, chưa đủ người, đã hủy)
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## ▶️ Cách chạy project
 
-## Contributing
+```bash
+git clone https://github.com/vunguyen11011101/TourBookingSystem
+cd your-repo
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+composer install
+cp .env.example .env
+php artisan key:generate
 
-## Code of Conduct
+# cấu hình database trong .env
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+php artisan migrate
+php artisan storage:link
+php artisan serve
+```

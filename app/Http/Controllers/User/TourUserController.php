@@ -19,7 +19,7 @@ class TourUserController extends Controller
 
         // 1. Tour mới nhất theo maTour
         $latestTours = Tour::with(['hinhAnh','chuyentour','danhmuc'])
-            ->orderBy('maTour','desc')
+            ->orderBy('maTour','asc')
             ->take(6)
             ->get();
 
